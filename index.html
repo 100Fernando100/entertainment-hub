@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entertainment Hub - Multicomm.ai</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 15, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #06b6d4, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #06b6d4;
+        }
+
+        .nav-cta {
+            padding: 10px 24px;
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(6, 182, 212, 0.3);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+            animation: rotate 40s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: rgba(6, 182, 212, 0.1);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 50px;
+            font-size: 14px;
+            color: #06b6d4;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 68px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .gradient-cyan {
+            background: linear-gradient(135deg, #06b6d4, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #888;
+            max-width: 650px;
+            margin: 0 auto 50px;
+            line-height: 1.7;
+        }
+
+        .projects-section {
+            padding: 100px 50px;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            color: #888;
+            font-size: 18px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .project-card {
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(8, 145, 178, 0.05) 100%);
+            border: 1px solid rgba(6, 182, 212, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            transition: all 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.15);
+        }
+
+        .project-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 24px;
+        }
+
+        .project-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+
+        .project-card p {
+            color: #888;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .project-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .badge-live {
+            background: rgba(34, 197, 94, 0.2);
+            color: #22c55e;
+        }
+
+        .badge-soon {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+        }
+
+        .badge-new {
+            background: rgba(6, 182, 212, 0.2);
+            color: #06b6d4;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: rgba(6, 182, 212, 0.15);
+            color: #06b6d4;
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            background: rgba(6, 182, 212, 0.25);
+        }
+
+        .cta-section {
+            padding: 100px 50px;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-content h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .cta-content p {
+            color: #888;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 18px 36px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+            color: white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(6, 182, 212, 0.35);
+        }
+
+        footer {
+            padding: 40px 50px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        footer a {
+            color: #06b6d4;
+            text-decoration: none;
+        }
+
+        footer p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .hero {
+                padding: 100px 20px 60px;
+            }
+            
+            .projects-section, .cta-section {
+                padding: 60px 20px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-card {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="https://multicomm.ai" class="logo">🎮 Entertainment Hub</a>
+        <div class="nav-links">
+            <a href="https://multicomm.ai">← Back to Multicomm.ai</a>
+            <a href="#projects">Projects</a>
+            <a href="https://businesssolutions.multicomm.ai">Business Solutions</a>
+        </div>
+        <a href="https://truco-argentino-production.up.railway.app" class="nav-cta">Play Truco 🃏</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                🎮 Multicomm.ai Entertainment Division
+            </div>
+            <h1>
+                <span class="gradient-cyan">Entertainment</span> Hub
+            </h1>
+            <p>
+                Interactive experiences, gaming platforms, and AI-powered content creation. 
+                From classic card games to sports fan engagement - entertainment reimagined.
+            </p>
+        </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+        <div class="section-header">
+            <h2>Our <span class="gradient-cyan">Projects</span></h2>
+            <p>Explore our entertainment portfolio</p>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Truco Argentino -->
+            <div class="project-card">
+                <div class="project-icon" style="background: linear-gradient(135deg, #fbbf24, #f59e0b);">🃏</div>
+                <span class="project-badge badge-live">Live</span>
+                <h3>Truco Argentino Online</h3>
+                <p>
+                    The classic Argentine card game, now online! Play 1v1 or 2v2 with friends worldwide. 
+                    Features real-time multiplayer, video chat, secret signals, and tournaments.
+                </p>
+                <a href="https://truco-argentino-production.up.railway.app" class="project-link" target="_blank">
+                    Play Now →
+                </a>
+            </div>
+
+            <!-- StadiumPulse -->
+            <div class="project-card">
+                <div class="project-icon" style="background: linear-gradient(135deg, #22c55e, #16a34a);">⚽</div>
+                <span class="project-badge badge-live">Live</span>
+                <h3>StadiumPulse</h3>
+                <p>
+                    Real-time fan engagement platform capturing emotions and reactions from stadium attendees. 
+                    Ready for World Cup 2026 with live sentiment analysis.
+                </p>
+                <a href="https://stadiumimpulse.com" class="project-link" target="_blank">
+                    Learn More →
+                </a>
+            </div>
+
+            <!-- Cómo Sucedió -->
+            <div class="project-card">
+                <div class="project-icon" style="background: linear-gradient(135deg, #f97316, #ea580c);">📰</div>
+                <span class="project-badge badge-live">Live</span>
+                <h3>Cómo Sucedió / How It Happened</h3>
+                <p>
+                    AI-powered storytelling platform bringing historical events and compelling narratives 
+                    to life through interactive, immersive content experiences.
+                </p>
+                <a href="#" class="project-link">
+                    Explore Stories →
+                </a>
+            </div>
+
+            <!-- Podcast & Shows -->
+            <div class="project-card">
+                <div class="project-icon" style="background: linear-gradient(135deg, #8b5cf6, #7c3aed);">🎙️</div>
+                <span class="project-badge badge-soon">Coming Soon</span>
+                <h3>Podcast & Shows</h3>
+                <p>
+                    Original audio and video content featuring AI-enhanced production, 
+                    interviews, and entertainment shows for Spanish and English audiences.
+                </p>
+                <a href="#" class="project-link" style="opacity: 0.5; pointer-events: none;">
+                    Coming Soon
+                </a>
+            </div>
+
+            <!-- AI Noticias -->
+            <div class="project-card">
+                <div class="project-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">📺</div>
+                <span class="project-badge badge-soon">Coming Soon</span>
+                <h3>AI Noticias</h3>
+                <p>
+                    AI-generated news and content platform delivering personalized, 
+                    multilingual news experiences powered by advanced language models.
+                </p>
+                <a href="#" class="project-link" style="opacity: 0.5; pointer-events: none;">
+                    Coming Soon
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2>Ready to <span class="gradient-cyan">Play</span>?</h2>
+            <p>
+                Start with Truco Argentino - the classic card game now available online with friends worldwide.
+            </p>
+            <a href="https://truco-argentino-production.up.railway.app" class="btn" target="_blank">
+                🃏 Play Truco Now
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>Part of <a href="https://multicomm.ai">Multicomm.ai</a></p>
+        <p style="margin-top: 10px;">© 2025 Multicomm.ai - Toronto 🇨🇦 | Buenos Aires 🇦🇷</p>
+    </footer>
+</body>
+</html>
